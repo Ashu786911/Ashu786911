@@ -1,0 +1,21 @@
+import random
+
+def hill_climb(function, x_start, max_iterations, step_size):
+    x = x_start
+    for i in range(max_iterations):
+        # Generate a neighbor
+        neighbor = x + random.uniform(-step_size, step_size)
+
+        # If neighbor is better, move there
+        if function(neighbor) > function(x):
+            x = neighbor
+        
+        print(f"Iteration {i+1}: x = {x:.4f}, f(x) = {function(x):.4f}")
+    return x
+
+# Example: maximize f(x) = -(x^2) + 5
+def objective_function(x):
+    return -(x**2) + 5
+
+best_x = hill_climb(objective_function, x_start=0, max_iterations=20, step_size=0.5)
+print("Best solution: x =", best_x, "f(x) =", objective_function(best_x))
